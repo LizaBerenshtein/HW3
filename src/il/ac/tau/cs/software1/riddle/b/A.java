@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.riddle.b;
 
+import java.lang.reflect.Method;
+
 /**
  * Question 8: complete the code of printA, printA2 and printA3,
  * without changing B and C.
@@ -14,14 +16,17 @@ public class A {
 
 	public static void printA(B b) {
 		/* complete */
+		new B(b, "");
 	}
 
 	public void printA2() {
 		/* complete */ 
+		B.foo(this.b);
 	}
 
 	public static void printA3(A a) {
 		/* complete */
+		a.b.methodB(a.b);
 	}
 	
 }
