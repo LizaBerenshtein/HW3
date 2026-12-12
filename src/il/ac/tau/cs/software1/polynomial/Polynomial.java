@@ -115,7 +115,14 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		int L = this.Coefficients.length;
+		double sum = 0;
+		for( int i = 0 ; i < L ; i++){
+			if (this.Coefficients[i] != 0)	
+				sum += (this.Coefficients[i] * Math.pow(x,i));
+			}
+		
+		return sum;
 	}
 
 	/*
@@ -127,7 +134,15 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		int x = this.Coefficients.length;
+		double[] new_Coefficients = new double[x];
+		for( int i = 1 ; i < x ; i++){
+			if (this.Coefficients[i] != 0){
+				new_Coefficients[i-1]= this.Coefficients[i]*i;
+			}
+		}
+		Polynomial new_poly = new Polynomial(new_Coefficients);
+		return new_poly;
 	}
 
 	/*
@@ -137,6 +152,11 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
+		Polynomial first_deriv = this.getFirstDerivation();
+		Polynomial seconed_deriv = first_deriv.getFirstDerivation();
+		if( first_deriv.computePolynomial(x) == 0 && seconed_deriv.computePolynomial(x) != 0){
+			return true;
+		}
 		return false;
 	}
 }
