@@ -64,6 +64,18 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if (n < this.Coefficients.length) {
+    		this.Coefficients[n] = c;
+		}
+		else{
+		int x = this.Coefficients.length;
+		double[] new_Coefficients = new double[n+1];
+		for(int i=0 ; i< x ; i++){
+			new_Coefficients[i]= this.Coefficients[i];
+		}
+		this.Coefficients = new_Coefficients;
+		this.Coefficients[n] = c;
+		}
 	}
 
 	/*
@@ -73,7 +85,14 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		
+		int x = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] copy_Coefficients = new double[x+1];
+		for(int i = 0 ; i <= x ; i++){
+			copy_Coefficients[i] = polynomial.getCoefficient(i) + this.getCoefficient(i);
+		}
+		Polynomial new_poly = new Polynomial(copy_Coefficients);
+		return new_poly;
 	}
 
 	/*
@@ -83,7 +102,12 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		int x = this.Coefficients.length;
+		Polynomial new_poly = new Polynomial(this.Coefficients);
+		for(int i = 0 ; i < x ; i++){
+			new_poly.Coefficients[i] *= a;
+		}
+		return new_poly;
 	}
 
 	/*
