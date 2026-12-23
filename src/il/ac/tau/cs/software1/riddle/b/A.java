@@ -1,6 +1,5 @@
 package il.ac.tau.cs.software1.riddle.b;
 
-import java.lang.reflect.Method;
 
 /**
  * Question 8: complete the code of printA, printA2 and printA3,
